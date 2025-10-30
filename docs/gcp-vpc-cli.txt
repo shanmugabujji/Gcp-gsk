@@ -1,0 +1,24 @@
+# set project
+gcloud config set project PROJECT_ID
+
+# enable Compute API if not already enabled
+gcloud services enable compute.googleapis.com
+
+# create a VPC in custom subnet mode
+gcloud compute networks create my-vpc --subnet-mode=custom
+
+# create subnets in chosen regions (example ranges)
+gcloud compute networks subnets create my-vpc-us-central1 --network=my-vpc --region=us-central1 --range=10.10.0.0/20
+
+gcloud compute networks subnets create my-vpc-europe-west1 --network=my-vpc --region=europe-west1 --range=10.20.0.0/20
+
+# optional: create firewall rules (allow internal, HTTP/S, SSH)
+gcloud compute firewall-rules create my-vpc-allow-internal --network=my-vpc --allow tcp,udp,icmp --source-ranges=10.0.0.0/8 --description="Allow internal traffic"
+
+gcloud compute firewall-rules create my-vpc-allow-http --network=my-vpc --allow tcp:80,tcp:443 --source-ranges=0.0.0.0/0 --description="Allow HTTP/S"
+
+gcloud compute firewall-rules create my-vpc-allow-ssh --network=my-vpc --allow tcp:22 --source-ranges=0.0.0.0/0 --description="Allow SSH (adjust source ranges for security)"
+
+# verify
+gcloud compute networks list
+gcloud compute networks subnets list --network=my-vpc
